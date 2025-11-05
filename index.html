@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Lecture 2 - Anas Yousaf</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .instructor {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-top: 0.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .instructor-title {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .nav h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .nav-link {
+            background: white;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #667eea;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .topic {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .topic h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .topic-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .topic h3 {
+            color: #764ba2;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .description {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 1.5rem 0;
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-title {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .copied {
+            background: #10b981 !important;
+        }
+
+        pre {
+            margin: 0 !important;
+            border-radius: 0 0 8px 8px !important;
+            max-height: 500px;
+            overflow: auto;
+        }
+
+        .key-points {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .key-points h4 {
+            color: #d97706;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .key-points ul {
+            list-style-position: inside;
+            color: #78350f;
+        }
+
+        .key-points li {
+            margin-bottom: 0.5rem;
+        }
+
+        .example {
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #0284c7;
+        }
+
+        .example h4 {
+            color: #0284c7;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .topic {
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        code[class*="language-"], pre[class*="language-"] {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚛️ React Lecture 2</h1>
+        <p class="instructor">Instructor: <strong>Anas Yousaf</strong></p>
+        <p class="instructor-title">CEO Dot and Cross Technology and Whisper Tunnel</p>
+    </div>
+
+    <div class="container">
+        <nav class="nav">
+            <h3>📚 Table of Contents</h3>
+            <div class="nav-links">
+                <a href="#props" class="nav-link">React Props</a>
+                <a href="#arrays" class="nav-link">Passing Arrays to Props</a>
+                <a href="#rendering" class="nav-link">Rendering Arrays</a>
+                <a href="#conditionals" class="nav-link">Conditionals</a>
+                <a href="#styling" class="nav-link">Dynamic Styling</a>
+                <a href="#activity" class="nav-link">Activity</a>
+                <a href="#dev-tools" class="nav-link">Developer Tools</a>
+                <a href="#amazon-cards" class="nav-link">Amazon Cards Activity</a>
+            </div>
+        </nav>
+
+        <!-- Topic 1: React Props -->
+        <section id="props" class="topic">
+            <h2><span class="topic-number">1</span> React Props</h2>
+            
+            <div class="description">
+                <p><strong>Props (Properties)</strong> are a way to pass data from parent components to child components in React. They are read-only and help make components reusable by allowing them to receive different data.</p>
+            </div>
+
+            <div class="key-points">
+                <h4>🔑 Key Points:</h4>
+                <ul>
+                    <li>Props are passed from parent to child components</li>
+                    <li>Props are immutable (read-only)</li>
+                    <li>Props can be any data type: strings, numbers, arrays, objects, functions</li>
+                    <li>Props make components reusable and dynamic</li>
+                </ul>
+            </div>
+
+            <h3>Basic Example:</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">App.jsx - Parent Component</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'props-parent')">Copy Code</button>
+                </div>
+                <pre><code id="props-parent" class="language-jsx">import React from 'react';
+import Greeting from './Greeting';
+
+function App() {
+  return (
+    <div>
+      <Greeting name="Alice" age={25} />
+      <Greeting name="Bob" age={30} />
+      <Greeting name="Charlie" age={35} />
+    </div>
+  );
+}
+
+export default App;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Greeting.jsx - Child Component</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'props-child')">Copy Code</button>
+                </div>
+                <pre><code id="props-child" class="language-jsx">import React from 'react';
+
+function Greeting(props) {
+  return (
+    <div>
+      <h2>Hello, {props.name}!</h2>
+      <p>Age: {props.age}</p>
+    </div>
+  );
+}
+
+export default Greeting;</code></pre>
+            </div>
+
+            <h3>Using Destructuring:</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Greeting.jsx - With Destructuring</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'props-destructure')">Copy Code</button>
+                </div>
+                <pre><code id="props-destructure" class="language-jsx">import React from 'react';
+
+// Method 1: Destructure in parameters
+function Greeting({ name, age }) {
+  return (
+    <div>
+      <h2>Hello, {name}!</h2>
+      <p>Age: {age}</p>
+    </div>
+  );
+}
+
+// Method 2: Destructure inside function
+function Greeting2(props) {
+  const { name, age } = props;
+  return (
+    <div>
+      <h2>Hello, {name}!</h2>
+      <p>Age: {age}</p>
+    </div>
+  );
+}
+
+export default Greeting;</code></pre>
+            </div>
+        </section>
+
+        <!-- Topic 2: Passing Arrays to Props -->
+        <section id="arrays" class="topic">
+            <h2><span class="topic-number">2</span> Passing Arrays to Props</h2>
+            
+            <div class="description">
+                <p>You can pass arrays as props to child components, allowing you to work with lists of data efficiently.</p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">App.jsx - Passing Array</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'array-parent')">Copy Code</button>
+                </div>
+                <pre><code id="array-parent" class="language-jsx">import React from 'react';
+import UserList from './UserList';
+
+function App() {
+  const users = [
+    { id: 1, name: 'Alice', email: 'alice@example.com' },
+    { id: 2, name: 'Bob', email: 'bob@example.com' },
+    { id: 3, name: 'Charlie', email: 'charlie@example.com' }
+  ];
+
+  const hobbies = ['Reading', 'Coding', 'Gaming', 'Traveling'];
+
+  return (
+    <div>
+      <h1>User List</h1>
+      <UserList users={users} hobbies={hobbies} />
+    </div>
+  );
+}
+
+export default App;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">UserList.jsx - Receiving Array</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'array-child')">Copy Code</button>
+                </div>
+                <pre><code id="array-child" class="language-jsx">import React from 'react';
+
+function UserList({ users, hobbies }) {
+  return (
+    <div>
+      <h2>Users:</h2>
+      <p>Total Users: {users.length}</p>
+      <p>First User: {users[0].name}</p>
+      
+      <h3>Hobbies:</h3>
+      <p>Total Hobbies: {hobbies.length}</p>
+      <p>First Hobby: {hobbies[0]}</p>
+    </div>
+  );
+}
+
+export default UserList;</code></pre>
+            </div>
+        </section>
+
+        <!-- Topic 3: Rendering Arrays -->
+        <section id="rendering" class="topic">
+            <h2><span class="topic-number">3</span> Rendering Arrays</h2>
+            
+            <div class="description">
+                <p>The <strong>map()</strong> method is used to render arrays in React. It iterates over each item and returns JSX for each element.</p>
+            </div>
+
+            <div class="key-points">
+                <h4>🔑 Key Points:</h4>
+                <ul>
+                    <li>Use map() to transform array data into JSX</li>
+                    <li>Each element needs a unique "key" prop</li>
+                    <li>Keys help React identify which items have changed</li>
+                    <li>Never use index as key if list can be reordered</li>
+                </ul>
+            </div>
+
+            <h3>Simple Array Rendering:</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">FruitList.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'render-simple')">Copy Code</button>
+                </div>
+                <pre><code id="render-simple" class="language-jsx">import React from 'react';
+
+function FruitList() {
+  const fruits = ['Apple', 'Banana', 'Orange', 'Mango', 'Grapes'];
+
+  return (
+    <div>
+      <h2>Fruit List</h2>
+      <ul>
+        {fruits.map((fruit, index) => (
+          <li key={index}>{fruit}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default FruitList;</code></pre>
+            </div>
+
+            <h3>Rendering Array of Objects:</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">ProductList.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'render-objects')">Copy Code</button>
+                </div>
+                <pre><code id="render-objects" class="language-jsx">import React from 'react';
+
+function ProductList() {
+  const products = [
+    { id: 1, name: 'Laptop', price: 999, inStock: true },
+    { id: 2, name: 'Mouse', price: 29, inStock: true },
+    { id: 3, name: 'Keyboard', price: 79, inStock: false },
+    { id: 4, name: 'Monitor', price: 299, inStock: true }
+  ];
+
+  return (
+    <div>
+      <h2>Products</h2>
+      {products.map((product) => (
+        <div key={product.id} style={{ 
+          border: '1px solid #ddd', 
+          padding: '15px', 
+          margin: '10px',
+          borderRadius: '8px'
+        }}>
+          <h3>{product.name}</h3>
+          <p>Price: ${product.price}</p>
+          <p>Status: {product.inStock ? '✅ In Stock' : '❌ Out of Stock'}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default ProductList;</code></pre>
+            </div>
+
+            <h3>Rendering with Separate Component:</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">UserCard.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'render-component1')">Copy Code</button>
+                </div>
+                <pre><code id="render-component1" class="language-jsx">import React from 'react';
+
+function UserCard({ user }) {
+  return (
+    <div style={{ 
+      border: '2px solid #667eea', 
+      padding: '20px', 
+      margin: '10px',
+      borderRadius: '10px',
+      backgroundColor: '#f8f9fa'
+    }}>
+      <h3>{user.name}</h3>
+      <p>Email: {user.email}</p>
+      <p>Age: {user.age}</p>
+      <p>Role: {user.role}</p>
+    </div>
+  );
+}
+
+export default UserCard;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">App.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'render-component2')">Copy Code</button>
+                </div>
+                <pre><code id="render-component2" class="language-jsx">import React from 'react';
+import UserCard from './UserCard';
+
+function App() {
+  const users = [
+    { id: 1, name: 'Alice', email: 'alice@example.com', age: 25, role: 'Developer' },
+    { id: 2, name: 'Bob', email: 'bob@example.com', age: 30, role: 'Designer' },
+    { id: 3, name: 'Charlie', email: 'charlie@example.com', age: 28, role: 'Manager' }
+  ];
+
+  return (
+    <div>
+      <h1>Team Members</h1>
+      {users.map((user) => (
+        <UserCard key={user.id} user={user} />
+      ))}
+    </div>
+  );
+}
+
+export default App;</code></pre>
+            </div>
+        </section>
+
+        <!-- Topic 4: Conditionals -->
+        <section id="conditionals" class="topic">
+            <h2><span class="topic-number">4</span> Conditionals in React</h2>
+            
+            <div class="description">
+                <p>Conditional rendering allows you to render different UI based on certain conditions. React provides multiple ways to implement conditionals.</p>
+            </div>
+
+            <h3>Method 1: If-Else Statement</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">LoginStatus.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'cond-ifelse')">Copy Code</button>
+                </div>
+                <pre><code id="cond-ifelse" class="language-jsx">import React from 'react';
+
+function LoginStatus({ isLoggedIn }) {
+  if (isLoggedIn) {
+    return <h2>Welcome back! 👋</h2>;
+  } else {
+    return <h2>Please log in 🔐</h2>;
+  }
+}
+
+export default LoginStatus;</code></pre>
+            </div>
+
+            <h3>Method 2: Ternary Operator</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">UserGreeting.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'cond-ternary')">Copy Code</button>
+                </div>
+                <pre><code id="cond-ternary" class="language-jsx">import React from 'react';
+
+function UserGreeting({ isLoggedIn, username }) {
+  return (
+    <div>
+      {isLoggedIn ? (
+        <h2>Welcome, {username}! 🎉</h2>
+      ) : (
+        <h2>Please sign up or log in</h2>
+      )}
+    </div>
+  );
+}
+
+export default UserGreeting;</code></pre>
+            </div>
+
+            <h3>Method 3: Logical && Operator</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Notifications.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'cond-and')">Copy Code</button>
+                </div>
+                <pre><code id="cond-and" class="language-jsx">import React from 'react';
+
+function Notifications({ messages }) {
+  return (
+    <div>
+      <h2>Notifications</h2>
+      {messages.length > 0 && (
+        <p>You have {messages.length} new messages! 📬</p>
+      )}
+      {messages.length === 0 && (
+        <p>No new messages 📭</p>
+      )}
+    </div>
+  );
+}
+
+export default Notifications;</code></pre>
+            </div>
+
+            <h3>Method 4: Multiple Conditions</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">UserStatus.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'cond-multiple')">Copy Code</button>
+                </div>
+                <pre><code id="cond-multiple" class="language-jsx">import React from 'react';
+
+function UserStatus({ status }) {
+  return (
+    <div>
+      {status === 'online' && <p style={{color: 'green'}}>🟢 Online</p>}
+      {status === 'offline' && <p style={{color: 'gray'}}>⚫ Offline</p>}
+      {status === 'away' && <p style={{color: 'orange'}}>🟠 Away</p>}
+      {status === 'busy' && <p style={{color: 'red'}}>🔴 Busy</p>}
+    </div>
+  );
+}
+
+export default UserStatus;</code></pre>
+            </div>
+
+            <h3>Complex Example:</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Dashboard.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'cond-complex')">Copy Code</button>
+                </div>
+                <pre><code id="cond-complex" class="language-jsx">import React from 'react';
+
+function Dashboard({ user }) {
+  return (
+    <div>
+      <h1>Dashboard</h1>
+      
+      {user ? (
+        <div>
+          <h2>Welcome, {user.name}!</h2>
+          <p>Email: {user.email}</p>
+          
+          {user.isPremium ? (
+            <div style={{background: 'gold', padding: '10px'}}>
+              <p>⭐ Premium Member</p>
+              <p>Enjoy unlimited access!</p>
+            </div>
+          ) : (
+            <div>
+              <p>Upgrade to Premium for more features!</p>
+              <button>Upgrade Now</button>
+            </div>
+          )}
+          
+          {user.notifications > 0 && (
+            <p style={{color: 'red'}}>
+              You have {user.notifications} new notifications!
+            </p>
+          )}
+        </div>
+      ) : (
+        <p>Please log in to view your dashboard</p>
+      )}
+    </div>
+  );
+}
+
+export default Dashboard;</code></pre>
+            </div>
+        </section>
+
+        <!-- Topic 5: Dynamic Component Styling -->
+        <section id="styling" class="topic">
+            <h2><span class="topic-number">5</span> Dynamic Component Styling</h2>
+            
+            <div class="description">
+                <p>Dynamic styling allows you to change component styles based on props, state, or conditions. React provides multiple approaches for styling.</p>
+            </div>
+
+            <h3>Method 1: Inline Styles</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Button.jsx - Inline Styles</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'style-inline')">Copy Code</button>
+                </div>
+                <pre><code id="style-inline" class="language-jsx">import React from 'react';
+
+function Button({ variant, children }) {
+  const styles = {
+    primary: {
+      backgroundColor: '#667eea',
+      color: 'white',
+      padding: '10px 20px',
+      border: 'none',
+      borderRadius: '5px',
+      cursor: 'pointer'
+    },
+    secondary: {
+      backgroundColor: 'white',
+      color: '#667eea',
+      padding: '10px 20px',
+      border: '2px solid #667eea',
+      borderRadius: '5px',
+      cursor: 'pointer'
+    },
+    danger: {
+      backgroundColor: '#ef4444',
+      color: 'white',
+      padding: '10px 20px',
+      border: 'none',
+      borderRadius: '5px',
+      cursor: 'pointer'
+    }
+  };
+
+  return (
+    <button style={styles[variant]}>
+      {children}
+    </button>
+  );
+}
+
+export default Button;</code></pre>
+            </div>
+
+            <h3>Method 2: Conditional Classes</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Alert.jsx</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'style-classes')">Copy Code</button>
+                </div>
+                <pre><code id="style-classes" class="language-jsx">import React from 'react';
+import './Alert.css';
+
+function Alert({ type, message }) {
+  // Dynamic class name based on type
+  const className = `alert alert-${type}`;
+
+  return (
+    <div className={className}>
+      <p>{message}</p>
+    </div>
+  );
+}
+
+export default Alert;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Alert.css</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'style-css')">Copy Code</button>
+                </div>
+                <pre><code id="style-css" class="language-css">.alert {
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.alert-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.alert-warning {
+  background-color: #fef3c7;
+  color: #78350f;
+  border-left: 4px solid #f59e0b;
+}
+
+.alert-info {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border-left: 4px solid #3b82f6;
+}</code></pre>
+            </div>
+
+            <h3>Method 3: Style Objects with Conditions</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">Card.jsx</span
